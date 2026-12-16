@@ -34,18 +34,16 @@ Start with [manifest.csv](manifest.csv) and [simulation_splits.json](metadata/si
 | Cross-band generalization | 15 Xuzhou test scenes, both antenna configurations, 868 MHz and 5.9 GHz | 60 pairs of frequency-matched coarse inputs and high-fidelity reference CKMs |
 | Geometry robustness | 15 Xuzhou + 10 Nanjing test scenes, 28 GHz multi-antenna | 675 clean/perturbed RT input cases and 375 corrupted LoS masks, evaluated against the clean references |
 
-The beam-profile, Top-K beam preselection and ablation experiments reuse the 28 GHz benchmark rather than adding independent datasets. The benchmark consists of 256 m × 256 m windows on a 1 m grid with one transmitter per scene. A single-antenna frame contains one map; a multi-antenna frame contains eight transmit-beam maps on the same receive grid. Each simulated reference solve uses the Sionna RT 100-million-samples-per-transmitter setting; the multi-antenna references use a separate solve for each beam. Reference propagation includes direct, specularly reflected and diffracted paths. The six-channel model uses no sparse received-power observations.
+The beam-profile, Top-K beam preselection and ablation experiments reuse the 28 GHz benchmark rather than adding independent datasets. The benchmark consists of 256 m × 256 m windows on a 1 m grid with one transmitter per scene. A single-antenna frame contains one map; a multi-antenna frame contains eight transmit-beam maps on the same receive grid. Each simulated reference solve uses the Sionna RT 100-million-samples-per-transmitter setting; the multi-antenna references use a separate solve for each beam. Reference propagation includes direct, specularly reflected and diffracted paths.
 
 ### Frozen splits
 
 - **Xuzhou:** 70 training, 15 validation, and 15 test scenes, with the same split for both antenna configurations.
 - **Nanjing:** all 10 scenes are zero-shot tests, using weights selected in Xuzhou. No Nanjing scenes belong to a training, fine-tuning, or validation split in this package.
-
-Historical five-fold Nanjing adaptation, exploratory resolutions and budgets, additional cities/bands outside the final paper's scope, diffuse-reflection trials, external measured datasets, private drive-test data, and third-party satellite imagery are not included.
-
+                        
 ## Evaluation conventions
 
-For the simulated benchmark, pool over the original outdoor mask and all beams in the relevant test split. MSE uses the normalized path-gain values; RMSE is its square root; NMSE is the total squared error divided by the reference energy over the same cells; PSNR is −10 log10(MSE) for unit peak. The cross-band evaluation uses the same Xuzhou test IDs and 28 GHz-trained weights. At 868 MHz, the archived simulation extrapolates the concrete material model; this subset is simulated, not measured.
+For the simulated benchmark, pool over the original outdoor mask and all beams in the relevant test split. MSE uses the normalized path-gain values; RMSE is its square root; NMSE is the total squared error divided by the reference energy over the same cells; PSNR is −10 log10(MSE) for unit peak. The cross-band evaluation uses the same Xuzhou test IDs and 28 GHz-trained weights. At 868 MHz, the archived simulation extrapolates the concrete material model.
 
 ## Citation
 
