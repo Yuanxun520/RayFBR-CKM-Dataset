@@ -1,0 +1,19 @@
+{
+  "budgets": [
+    10000,
+    100000,
+    1000000,
+    10000000
+  ],
+  "launch_fraction": 0.5,
+  "max_diffraction_fraction": 0.5,
+  "reflection_depth": 3,
+  "diffraction_order": 1,
+  "cell_m": 1,
+  "seed": 137,
+  "observations": 0,
+  "xtest": 15,
+  "ntest": 10,
+  "gpu": "NVIDIA GeForce RTX 4070 SUPER",
+  "weights": "unchanged 1M checkpoints"
+}

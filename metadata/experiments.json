@@ -1,0 +1,95 @@
+{
+  "source_manuscript": "main_TMC.tex",
+  "core_frames": 110,
+  "all_input_records": 1400,
+  "records": {
+    "main_28GHz": 220,
+    "main_comparison_baseline_priors": 220,
+    "ray_budget": 200,
+    "cross_band": 60,
+    "geometry_robustness": 700
+  },
+  "main_evaluation": {
+    "xuzhou": "15 held-out frames",
+    "nanjing": "10 zero-shot test frames, no fine-tuning or weight selection",
+    "multi_antenna_beam_order": "beam_angles_deg and codebook stored with main multi_antenna.npz; displayed Beam 5 = array index 4",
+    "visualization_frames": {
+      "Xuzhou": [
+        "000053",
+        "000056",
+        "000063"
+      ],
+      "Nanjing": [
+        "000008",
+        "000007",
+        "000009"
+      ]
+    }
+  },
+  "ray_budget": {
+    "N_ray": [
+      10000,
+      100000,
+      1000000,
+      10000000
+    ],
+    "stored": "normalized coarse maps; raw per-budget component tensors not available in the paper archive",
+    "visualization_frames": {
+      "Xuzhou": "000063",
+      "Nanjing": "000007"
+    }
+  },
+  "cross_band": {
+    "frequencies_hz": [
+      868000000,
+      5900000000
+    ],
+    "scope": "15 Xuzhou test scenes per frequency and antenna setup",
+    "visualization_frame": "000063"
+  },
+  "geometry_robustness": {
+    "scope": "25 unperturbed references from the main 28 GHz multi-antenna data",
+    "clean_rt_replays": [
+      "clean1",
+      "clean2",
+      "clean3"
+    ],
+    "height_magnitudes_m": [
+      0,
+      0.5,
+      1,
+      2,
+      3
+    ],
+    "footprint_shift_distances_m": [
+      0,
+      0.5,
+      1,
+      2,
+      3
+    ],
+    "los_drop_percent": [
+      0,
+      5,
+      10,
+      20
+    ],
+    "los_seeds": [
+      20261210,
+      20261211,
+      20261212,
+      20261213,
+      20261214
+    ],
+    "los_clean_rt_replay": "clean1",
+    "evaluation": "Fixed original outdoor masks, all 8 beams; height sign, offset direction and LoS seed are evaluated separately before averaging their MSE values."
+  },
+  "reused_main_data": {
+    "beam_profiles": "28 GHz multi-antenna test sets, visualization Xuzhou 000051 and Nanjing 000000; geometry LoS; 40 <= horizontal range < 90 m; 2 deg bins",
+    "top_k": "28 GHz multi-antenna test sets, 8-beam full reference, K=1,2,4,8, actual query cell for the main figure",
+    "ablation": "28 GHz Xuzhou multi-antenna 70/15/15 split; no additional labels"
+  },
+  "validation": {
+    "ray_budget_archived_prediction_qa": "16 city/system/budget pooled MSE values match paper tables (predictions not included)"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "manifest_records": 1400,
+  "unique_data_archives": 1510,
+  "simulation_geometry_archives": 110,
+  "subsets": {
+    "main_28GHz": 220,
+    "main_comparison_baseline_priors": 220,
+    "ray_budget": 200,
+    "cross_band": 60,
+    "geometry_robustness": 700
+  },
+  "files_before_verification_artifacts": 2071,
+  "bytes_before_verification_artifacts": 3553314726.0,
+  "checks": {
+    "manifest_relative_paths": "PASS",
+    "nanjing_zero_shot_only": "PASS",
+    "npz_zip_crc": "PASS",
+    "geometry_mesh_links": "PASS",
+    "data_only_extension_allowlist": "PASS",
+    "no_machine_specific_paths_or_route_filenames_in_structured_metadata": "PASS",
+    "no_external_measurement_subset": "PASS"
+  }
+}

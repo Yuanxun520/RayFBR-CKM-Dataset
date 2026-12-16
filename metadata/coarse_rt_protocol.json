@@ -1,0 +1,65 @@
+{
+  "channel_order": [
+    "coarse_ckm",
+    "analytical_direct",
+    "joint_multipath",
+    "los",
+    "outdoor",
+    "height_normalized"
+  ],
+  "multi_antenna_archive": {
+    "total_rays_per_beam": 1000000,
+    "samples_per_call": 500000,
+    "calls_per_beam": 1,
+    "depth": 3,
+    "seed": 137,
+    "sionna": "2.0.1",
+    "cell_size_m": 1,
+    "channels": [
+      "joint_multipath"
+    ],
+    "shared_launch": true,
+    "stratified": true,
+    "quadrature": true,
+    "strict": true,
+    "launch_samples_per_pass": 500000,
+    "diffraction_samples_per_pass": 500000
+  },
+  "budget_scope_note": "Archived field total_rays_per_beam is named historically; one launch is shared by the eight beam accumulations.",
+  "single_antenna_archive": {
+    "sionna": "2.0.1",
+    "frequency_hz": 28000000000.0,
+    "antennas": [
+      1,
+      1
+    ],
+    "pattern": "iso",
+    "polarization": "V",
+    "depth": 3,
+    "launch": 500000,
+    "diffraction_max": 500000,
+    "seed": 137,
+    "observations": 0,
+    "channels": [
+      "coarse",
+      "direct",
+      "joint_multipath",
+      "los",
+      "outdoor",
+      "height"
+    ]
+  },
+  "baseline_prior_archive": {
+    "samples_per_component": 12000000,
+    "max_reflection_depth": 2,
+    "seed": 137,
+    "channels": [
+      "specular_only",
+      "diffraction_only"
+    ],
+    "direct_ray": false,
+    "raw_units": "linear power ratio",
+    "zero_sparse_observation": true,
+    "sionna": "2.0.1"
+  }
+}
